@@ -3,3 +3,9 @@ apps/web/dist/
 .env
 .env.*
 .vbsmo-runtime/
+.playwright/
+.playwright-mcp/
+.playwright-cli/
+playwright-report/
+test-results/
+.DS_Store

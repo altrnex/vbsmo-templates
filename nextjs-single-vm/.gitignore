@@ -9,3 +9,9 @@ out/
 next-env.d.ts
 
 **/.vbsmo-runtime/
+.playwright/
+.playwright-mcp/
+.playwright-cli/
+playwright-report/
+test-results/
+.DS_Store

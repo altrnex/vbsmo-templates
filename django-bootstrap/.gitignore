@@ -7,3 +7,9 @@ node_modules/
 .env.*
 db.sqlite3
 staticfiles/
+.playwright/
+.playwright-mcp/
+.playwright-cli/
+playwright-report/
+test-results/
+.DS_Store

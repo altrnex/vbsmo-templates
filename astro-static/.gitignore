@@ -30,3 +30,9 @@ apps/web/media/
 .env
 .env.*
 !.env.example
+.playwright/
+.playwright-mcp/
+.playwright-cli/
+playwright-report/
+test-results/
+.DS_Store

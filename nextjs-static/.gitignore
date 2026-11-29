@@ -7,3 +7,9 @@ out/
 .env.*
 !.env.example
 next-env.d.ts
+.playwright/
+.playwright-mcp/
+.playwright-cli/
+playwright-report/
+test-results/
+.DS_Store

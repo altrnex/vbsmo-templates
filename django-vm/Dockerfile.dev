@@ -1,0 +1,9 @@
+FROM python:3.14-slim
+COPY --from=oven/bun:1.4.5 /usr/local/bin/bun /usr/local/bin/bun
+WORKDIR /app
+COPY . .
+RUN bun install --frozen-lockfile && python -m venv apps/web/.venv \
+  && apps/web/.venv/bin/pip install --no-cache-dir -r apps/web/requirements.txt
+WORKDIR /app/apps/web
+EXPOSE 8000
+CMD ["sh", "-c", ".venv/bin/python manage.py migrate --noinput && exec .venv/bin/python manage.py runserver 0.0.0.0:8000"]

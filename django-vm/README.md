@@ -37,6 +37,11 @@ file. Export `VBSMO_HOSTNAME`, an absolute `VBSMO_DATA_DIR` on the mounted data 
 `VBSMO_DB_PASSWORD` (a random hexadecimal password, for example `openssl rand -hex 32`) in the shell
 that runs `docker compose`, not in `.env.production`. `docker compose up -d --build` builds the app
 from `Dockerfile` and starts it with PostgreSQL 18 and Caddy, which obtains the certificate for the
-hostname. The app keeps its media and generated secret key in `app/`. Keep `app/`, `postgres/` and
+hostname. The production image contains Python, the virtual environment and the built application on
+distroless Debian 13. It runs as UID/GID 65532 with a read-only root and a temporary filesystem
+at `/tmp`. Ensure `app/` on the mounted disk is writable by 65532. At startup Python reads or creates
+`app/secret-key`, applies migrations and replaces itself with Gunicorn. Media stays in `app/media/`.
+For container development, `Dockerfile.dev` applies migrations and starts Django’s development server
+on port 8000 using the local database and secret-key environment variables. Keep `app/`, `postgres/` and
 `caddy/` under `VBSMO_DATA_DIR` across releases. Cloud operations and routine backups remain in your
 cloud console. Restoring source does not undo database changes.

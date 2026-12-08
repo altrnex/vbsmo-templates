@@ -3,6 +3,12 @@ services:
     build:
       context: .
       secrets: [app_env]
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
     env_file: .env.production
     restart: unless-stopped
     environment:

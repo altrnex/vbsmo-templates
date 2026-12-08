@@ -41,7 +41,9 @@ hostname. The production image contains Python, the virtual environment and the 
 distroless Debian 13. It runs as UID/GID 65532 with a read-only root and a temporary filesystem
 at `/tmp`. Ensure `app/` on the mounted disk is writable by 65532. At startup Python reads or creates
 `app/secret-key`, applies migrations and replaces itself with Gunicorn. Media stays in `app/media/`.
-For container development, `Dockerfile.dev` applies migrations and starts Django’s development server
-on port 8000 using the local database and secret-key environment variables. Keep `app/`, `postgres/` and
+Keep `app/`, `postgres/` and
 `caddy/` under `VBSMO_DATA_DIR` across releases. Cloud operations and routine backups remain in your
 cloud console. Restoring source does not undo database changes.
+
+For container development, `Dockerfile.dev` applies migrations and starts Django’s development server
+on port 8000 using the local database and secret-key environment variables.

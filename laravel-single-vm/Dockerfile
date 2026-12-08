@@ -35,12 +35,13 @@ WORKDIR /app
 COPY apps/web .
 COPY --from=build /app/apps/web/vendor vendor
 COPY --from=build /app/apps/web/bootstrap/cache bootstrap/cache
+# The build stage supplies build/ and the storage link missing from the source copy.
 COPY --from=build /app/apps/web/public public
 COPY Caddyfile.app /etc/frankenphp/Caddyfile
 COPY start.php .
-ENV LARAVEL_STORAGE_PATH=/data/storage UPLOADS_DIR=/data/uploads APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr SESSION_DRIVER=database CACHE_STORE=file QUEUE_CONNECTION=sync
-ENV LD_LIBRARY_PATH=/usr/local/lib
-ENV APP_CONFIG_CACHE=/tmp/config.php APP_ROUTES_CACHE=/tmp/routes.php APP_EVENTS_CACHE=/tmp/events.php XDG_DATA_HOME=/tmp XDG_CONFIG_HOME=/tmp
+ENV LARAVEL_STORAGE_PATH=/data/storage UPLOADS_DIR=/data/uploads APP_ENV=production APP_DEBUG=false LOG_CHANNEL=stderr SESSION_DRIVER=database CACHE_STORE=file QUEUE_CONNECTION=sync \
+    LD_LIBRARY_PATH=/usr/local/lib \
+    APP_CONFIG_CACHE=/tmp/config.php APP_ROUTES_CACHE=/tmp/routes.php APP_EVENTS_CACHE=/tmp/events.php XDG_DATA_HOME=/tmp XDG_CONFIG_HOME=/tmp
 EXPOSE 3000
 USER 65532:65532
 ENTRYPOINT ["/usr/local/bin/frankenphp", "php-cli", "/app/start.php"]

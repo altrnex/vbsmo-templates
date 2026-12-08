@@ -13,6 +13,7 @@ foreach ([
     getenv('UPLOADS_DIR').'/public',
 ] as $directory) {
     if (!is_dir($directory) && !mkdir($directory, 0700, true)) {
+        file_put_contents('php://stderr', "Cannot create directory $directory.\n");
         exit(1);
     }
 }
@@ -20,11 +21,13 @@ foreach ([
 $keyFile = '/data/app-key';
 $key = is_file($keyFile) ? file_get_contents($keyFile) : '';
 if ($key === false) {
+    file_put_contents('php://stderr', "Cannot read $keyFile.\n");
     exit(1);
 }
 if ($key === '') {
     $key = 'base64:'.base64_encode(random_bytes(32));
     if (file_put_contents($keyFile, $key) === false) {
+        file_put_contents('php://stderr', "Cannot write $keyFile.\n");
         exit(1);
     }
 }
@@ -42,4 +45,5 @@ foreach ([['artisan', 'migrate', '--force'], ['artisan', 'optimize']] as $args) 
 }
 
 pcntl_exec('/usr/local/bin/frankenphp', ['run', '--config', '/etc/frankenphp/Caddyfile']);
+file_put_contents('php://stderr', "Cannot start FrankenPHP.\n");
 exit(1);

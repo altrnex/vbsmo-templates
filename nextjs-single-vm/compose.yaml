@@ -3,6 +3,14 @@ services:
     build:
       context: .
       secrets: [app_env]
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
+      # Next.js image cache, unused by TanStack Start.
+      - /app/apps/web/.next/cache:uid=65532,gid=65532,mode=0700
     env_file: .env.production
     restart: unless-stopped
     environment:

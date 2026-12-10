@@ -6,7 +6,7 @@
   "projectType": "single-vm",
   "capabilities": {
     "vm": {
-      "runtime": "php8.5",
+      "runtime": "php8.3",
       "database": "postgresql18",
       "environment": []
     }

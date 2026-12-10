@@ -1,0 +1,52 @@
+services:
+  app:
+    build:
+      context: .
+      secrets: [app_env]
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp
+    env_file: .env.production
+    restart: unless-stopped
+    environment:
+      DB_URL: mariadb://vbsmo_app:${VBSMO_DB_PASSWORD:?Set a hexadecimal database password}@mariadb:3306/vbsmo_app
+      UPLOADS_DIR: /data/uploads
+      LARAVEL_STORAGE_PATH: /data/storage
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    volumes:
+      - ${VBSMO_DATA_DIR:?Set VBSMO_DATA_DIR to the mounted data disk}/app:/data
+  mariadb:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: vbsmo_app
+      MARIADB_USER: vbsmo_app
+      MARIADB_PASSWORD: ${VBSMO_DB_PASSWORD:?Set a hexadecimal database password}
+      MARIADB_ROOT_HOST: localhost
+      MARIADB_ROOT_PASSWORD: ${VBSMO_DB_PASSWORD:?Set a hexadecimal database password}
+    volumes:
+      - ${VBSMO_DATA_DIR:?Set VBSMO_DATA_DIR to the mounted data disk}/mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 10
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    environment:
+      VBSMO_HOSTNAME: ${VBSMO_HOSTNAME:?Set VBSMO_HOSTNAME}
+      VBSMO_TLS: ${VBSMO_TLS:-public}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${VBSMO_DATA_DIR:?Set VBSMO_DATA_DIR to the mounted data disk}/caddy:/data
+secrets:
+  app_env:
+    file: .env.production

@@ -1,0 +1,12 @@
+node_modules/
+.vbsmo-runtime/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.playwright/
+.playwright-mcp/
+.playwright-cli/
+playwright-report/
+test-results/
+.DS_Store

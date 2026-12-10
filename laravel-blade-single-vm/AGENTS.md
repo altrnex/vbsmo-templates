@@ -7,7 +7,7 @@ Laravel 13 structure:
 - There is no `app/Http/Kernel.php`. Middleware, routing and exceptions are configured in `bootstrap/app.php`; providers are listed in `bootstrap/providers.php`. Do not remove `trustProxies(at: '*')`: the preview and production sit behind a proxy.
 - Create files with `php artisan make:model|migration|controller|request|test ... --no-interaction`. Add a new migration for every schema change; never edit or delete one that exists. Migrations are written by hand: there is nothing to generate.
 - Use Eloquent models and Form Requests (`make:request`) and named routes. Read configuration only through `config()`; call `env()` only inside `config/`.
-- Code must run on PHP 8.3: do not use syntax or functions of later PHP versions.
+- Code must run on PHP 8.3: do not use PHP 8.4 or 8.5 features (property hooks, asymmetric visibility, `new` without parentheses in a chain, `array_find`/`array_any`/`array_all`, `mb_trim`, the pipe operator `|>`, `#[\NoDiscard]`, `clone` with properties).
 - Sign-in is Laravel Fortify (`config/fortify.php`, `app/Providers/FortifyServiceProvider.php`), already wired to the kit's pages: `/login`, `/register`, `/logout`, `/dashboard` and `/settings/*` work. Do not install another starter kit, Breeze, Jetstream, Sanctum or Socialite, and do not write your own login.
 
 Read `docs/playbooks/fortify-auth.md` for sign-in features or restricted pages, `docs/playbooks/laravel-i18n.md` for a multilingual site, and `docs/playbooks/admin-content.md` for an admin area that manages public content.

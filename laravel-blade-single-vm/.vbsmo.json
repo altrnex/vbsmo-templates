@@ -1,0 +1,14 @@
+{
+  "schema": "vbsmo-application/v1",
+  "layout": "vibeissimo-bun-workspace-v1",
+  "framework": "laravel-blade",
+  "webRoot": "apps/web",
+  "projectType": "single-vm",
+  "capabilities": {
+    "vm": {
+      "runtime": "php8.3",
+      "database": "postgresql18",
+      "environment": []
+    }
+  }
+}

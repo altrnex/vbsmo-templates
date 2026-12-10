@@ -13,7 +13,8 @@
         "nextjs-single-vm",
         "django-single-vm",
         "tanstack-start-single-vm",
-        "laravel-single-vm"
+        "laravel-single-vm",
+        "laravel-blade-single-vm"
       ]
     },
     {
@@ -29,7 +30,8 @@
         "nextjs-single-vm",
         "django-single-vm",
         "tanstack-start-single-vm",
-        "laravel-single-vm"
+        "laravel-single-vm",
+        "laravel-blade-single-vm"
       ]
     },
     {
@@ -45,7 +47,8 @@
         "nextjs-single-vm",
         "django-single-vm",
         "tanstack-start-single-vm",
-        "laravel-single-vm"
+        "laravel-single-vm",
+        "laravel-blade-single-vm"
       ]
     },
     {
@@ -61,7 +64,8 @@
         "nextjs-single-vm",
         "django-single-vm",
         "tanstack-start-single-vm",
-        "laravel-single-vm"
+        "laravel-single-vm",
+        "laravel-blade-single-vm"
       ]
     },
     {
@@ -77,7 +81,8 @@
         "nextjs-single-vm",
         "django-single-vm",
         "tanstack-start-single-vm",
-        "laravel-single-vm"
+        "laravel-single-vm",
+        "laravel-blade-single-vm"
       ]
     },
     {
@@ -93,7 +98,8 @@
         "nextjs-single-vm",
         "django-single-vm",
         "tanstack-start-single-vm",
-        "laravel-single-vm"
+        "laravel-single-vm",
+        "laravel-blade-single-vm"
       ]
     }
   ]

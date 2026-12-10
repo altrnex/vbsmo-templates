@@ -1,5 +1,5 @@
 FROM dunglas/frankenphp:1.12-php8.3-trixie AS build
-RUN install-php-extensions pdo_pgsql intl bcmath zip pcntl
+RUN install-php-extensions pdo_mysql intl bcmath zip pcntl
 COPY --from=node:24.20.0-slim /usr/local/bin/node /usr/local/bin/node
 COPY --from=oven/bun:1.4.5 /usr/local/bin/bun /usr/local/bin/bun
 COPY --from=composer:2.11.2 /usr/bin/composer /usr/bin/composer

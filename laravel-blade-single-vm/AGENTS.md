@@ -1,11 +1,11 @@
 # Laravel Blade single-VM application
 
-This Bun workspace holds one Laravel 13 application (PHP 8.3) in `apps/web`: the official Laravel Livewire starter kit with Blade, Livewire 4, Flux (its free components), Tailwind 4 and Fortify, built with Vite+ (`vp`). PostgreSQL 18 is the only database. Your training data describes older Laravel and Livewire versions; follow these rules.
+This Bun workspace holds one Laravel 13 application (PHP 8.3) in `apps/web`: the official Laravel Livewire starter kit with Blade, Livewire 4, Flux (its free components), Tailwind 4 and Fortify, built with Vite+ (`vp`). MariaDB 11.8 is the only database. Your training data describes older Laravel and Livewire versions; follow these rules.
 
 Laravel 13 structure:
 
 - There is no `app/Http/Kernel.php`. Middleware, routing and exceptions are configured in `bootstrap/app.php`; providers are listed in `bootstrap/providers.php`. Do not remove `trustProxies(at: '*')`: the preview and production sit behind a proxy.
-- Create files with `php artisan make:model|migration|controller|request|test ... --no-interaction`. Add a new migration for every schema change; never edit or delete one that exists. Migrations are written by hand: there is nothing to generate.
+- Create files with `php artisan make:model|migration|controller|request|test ... --no-interaction`. Add a new migration for every schema change; never edit or delete one that exists. Migrations are written by hand. Keep migrations small and additive. MariaDB schema changes can persist after a migration fails. Use MariaDB-compatible SQL.
 - Use Eloquent models and Form Requests (`make:request`) and named routes. Read configuration only through `config()`; call `env()` only inside `config/`.
 - Code must run on PHP 8.3: do not use PHP 8.4 or 8.5 features (property hooks, asymmetric visibility, `new` without parentheses in a chain, `array_find`/`array_any`/`array_all`, `mb_trim`, the pipe operator `|>`, `#[\NoDiscard]`, `clone` with properties).
 - Sign-in is Laravel Fortify (`config/fortify.php`, `app/Providers/FortifyServiceProvider.php`), already wired to the kit's pages: `/login`, `/register`, `/logout`, `/dashboard` and `/settings/*` work. Do not install another starter kit, Breeze, Jetstream, Sanctum or Socialite, and do not write your own login.
@@ -22,7 +22,7 @@ Blade and Livewire:
 
 Platform:
 
-- The platform provides the preview PostgreSQL (`config/database.php` reads it). Never run `initdb`, start a PostgreSQL, switch to SQLite (only tests use SQLite) or seed or reset an existing database. Apply migrations with the `project_check` tool.
+- The platform provides the preview MariaDB (`config/database.php` reads it). Never start a database server, switch to SQLite (only tests use SQLite) or seed or reset an existing database. Apply migrations with the `project_check` tool.
 - Do not start `php artisan serve` or any dev server: the platform previews the app. Do not run `composer update`, `npm` or `npx`.
 - Sessions use `SameSite=None; Secure` cookies because the preview is framed; do not change them and do not disable CSRF protection.
 - Keep the root `bun.lock` and `apps/web/composer.lock` synchronized with the dependencies, and pin exact versions.

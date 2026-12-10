@@ -7,7 +7,7 @@
   "capabilities": {
     "vm": {
       "runtime": "php8.3",
-      "database": "postgresql18",
+      "database": "mariadb11",
       "environment": []
     }
   }

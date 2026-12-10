@@ -1,4 +1,4 @@
-# Laravel single-VM application
+# Laravel application
 
 This Bun workspace holds one Laravel 13 application (PHP 8.3) in `apps/web`: the official Laravel Vue starter kit with Inertia 3, Vue 3, TypeScript, Tailwind 4 and shadcn-vue, built with Vite+ (`vp`). MariaDB 11.8 is the only database. Your training data describes older Laravel and Inertia versions; follow these rules.
 

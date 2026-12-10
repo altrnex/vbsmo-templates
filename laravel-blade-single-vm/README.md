@@ -1,4 +1,4 @@
-# Laravel Blade single-VM starter
+# Laravel Blade shared hosting starter
 
 Laravel 13 (PHP 8.3) on the official [Laravel Livewire starter kit](https://github.com/laravel/livewire-starter-kit) (commit `64b7a012eead`): Blade, Livewire 4, Flux (free components), Tailwind 4 and Fortify, built with Vite+. MariaDB 11.8 is the application database. The application is in `apps/web`; the kit's pages (welcome, register, login, dashboard, settings) are the starting point.
 
@@ -19,7 +19,7 @@ Everything not listed here is the kit's own file. Each change is the smallest ed
 - **Behind a proxy.** `bootstrap/app.php` trusts all proxies, and `config/session.php` defaults to `SameSite=None; Secure` cookies: the preview is shown in a cross-site frame, and the preview gateway and the production Caddy terminate TLS.
 - **Data disk.** `config/filesystems.php` puts the `local` and `public` disks and the `storage:link` target under `UPLOADS_DIR`, the kept uploads directory.
 - **No background work.** `QUEUE_CONNECTION=sync`, `CACHE_STORE=file`, the log goes to stderr; there is no scheduler, queue worker or websocket server.
-- **Production files.** `Dockerfile` builds the assets in a PHP stage, because the stylesheet imports Flux's CSS from the Composer packages; `Dockerfile.dev`, `Caddyfile`, `Caddyfile.app`, `compose.yaml` and `.vbsmo.json` describe the single-VM deployment and the platform contract.
+- **Production files.** `Dockerfile` builds the assets in a PHP stage, because the stylesheet imports Flux's CSS from the Composer packages; `Dockerfile.dev`, `Caddyfile`, `Caddyfile.app`, `compose.yaml` and `.vbsmo.json` describe the application runtime and the platform contract.
 - **Scripts.** `apps/web/package.json` adds `lint`, `lint:fix` and `test`, which the platform and the root workspace call, on top of the kit's `build` and `dev`. The kit ships no TypeScript, so there is no `typecheck`; `lint` runs Larastan after Pint.
 - **Repository linter.** The root Biome (`biome.json`) is the same as the Laravel Vue starter's; it does not lint `apps/web/resources/js`.
 - **Email verification removed.** The starter has no mail transport, so a user who registers could never verify the address and reach the dashboard. The kit's `email-verification` switch (`install:features`) removed `MustVerifyEmail`, the verification page and its routes.

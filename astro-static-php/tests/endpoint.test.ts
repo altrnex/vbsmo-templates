@@ -122,6 +122,7 @@ test('stores both encodings, Unicode emails and literal field data', async () =>
 });
 
 test('missing or broken database returns only a JSON service error', async () => {
+  await request(503, post({}), 'demo', await serve(''));
   for (const dsn of ['', 'sqlite:/missing-directory/forms.sqlite']) {
     expect(await request(503, post({ name: 'Visitor' }), 'demo', await serve(dsn))).toEqual({
       ok: false,

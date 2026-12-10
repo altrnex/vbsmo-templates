@@ -108,6 +108,7 @@ try {
     $form = $_GET['form'] ?? null;
     $forms = forms();
     if (!is_string($form) || !isset($forms[$form])) respond(404);
+    if (!getenv('FORMS_DSN')) respond(503);
     if (isset($_SERVER['HTTP_ORIGIN'])) {
         $origin = parse_url($_SERVER['HTTP_ORIGIN']);
         $authority = ($origin['host'] ?? '') . (isset($origin['port']) ? ':' . $origin['port'] : '');
@@ -153,5 +154,6 @@ try {
         fwrite(STDERR, $error instanceof PDOException ? "Database operation failed\n" : $error->getMessage() . "\n");
         exit(1);
     }
+    error_log($error::class);
     respond(503);
 }

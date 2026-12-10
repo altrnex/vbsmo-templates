@@ -3,7 +3,7 @@
   "layout": "vibeissimo-bun-workspace-v1",
   "framework": "laravel-blade",
   "webRoot": "apps/web",
-  "projectType": "single-vm",
+  "projectType": "shared-hosting",
   "capabilities": {
     "vm": {
       "runtime": "php8.3",

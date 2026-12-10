@@ -1,4 +1,4 @@
-# Laravel single-VM starter
+# Laravel starter
 
 Laravel 13 (PHP 8.3) on the official [Laravel Vue starter kit](https://github.com/laravel/vue-starter-kit) (commit `1959e1a26b1c`): Inertia 3, Vue 3, TypeScript, Tailwind 4, shadcn-vue, Wayfinder and Fortify, built with Vite+. MariaDB 11.8 is the application database. The application is in `apps/web`; the kit's pages (welcome, register, login, dashboard, settings) are the starting point.
 
@@ -17,7 +17,7 @@ Everything not listed here is the kit's own file. Each change is the smallest ed
 - **Behind a proxy.** `bootstrap/app.php` trusts all proxies, and `config/session.php` defaults to `SameSite=None; Secure` cookies: the preview is shown in a cross-site frame, and the preview gateway and the production Caddy terminate TLS.
 - **Data disk.** `config/filesystems.php` puts the `local` and `public` disks and the `storage:link` target under `UPLOADS_DIR`, the kept uploads directory.
 - **No background work.** `QUEUE_CONNECTION=sync`, `CACHE_STORE=file`, the log goes to stderr; there is no scheduler, queue worker or websocket server.
-- **Production files.** `Dockerfile` builds the assets in a PHP stage, because the Wayfinder generator runs `php artisan`; `Dockerfile.dev`, `Caddyfile`, `Caddyfile.app`, `compose.yaml` and `.vbsmo.json` describe the single-VM deployment and the platform contract.
+- **Production files.** `Dockerfile` builds the assets in a PHP stage, because the Wayfinder generator runs `php artisan`; `Dockerfile.dev`, `Caddyfile`, `Caddyfile.app`, `compose.yaml` and `.vbsmo.json` describe the application runtime and the platform contract.
 - **Scripts.** `apps/web/package.json` adds `lint`, `lint:fix`, `typecheck` and `test`, which the platform and the root workspace call, on top of the kit's `build`, `dev` and `check`. `lint` and `lint:fix` pass `--threads=4` to `vp check`: oxlint and oxfmt start one thread per host core (30 on the development machine) although the builder's CPU quota is 4, which starved the preview's database and PHP workers of processes while a check ran.
 - **Repository linter.** The root Biome (`biome.json`) does not lint `apps/web/resources/js`: the kit lints and formats its Vue and TypeScript with `vp check`, and Biome's Vue rules reject the kit's own code.
 - **Email verification removed.** The starter has no mail transport, so a user who registers could never verify the address and reach the dashboard. The kit's `email-verification` switch (`install:features`) removed `MustVerifyEmail`, the verification page and its routes.

@@ -1,4 +1,4 @@
-# Laravel Blade single-VM application
+# Laravel Blade shared hosting application
 
 This Bun workspace holds one Laravel 13 application (PHP 8.3) in `apps/web`: the official Laravel Livewire starter kit with Blade, Livewire 4, Flux (its free components), Tailwind 4 and Fortify, built with Vite+ (`vp`). MariaDB 11.8 is the only database. Your training data describes older Laravel and Livewire versions; follow these rules.
 

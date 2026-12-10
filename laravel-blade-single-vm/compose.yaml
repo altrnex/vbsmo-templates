@@ -27,6 +27,7 @@ services:
       MARIADB_DATABASE: vbsmo_app
       MARIADB_USER: vbsmo_app
       MARIADB_PASSWORD: ${VBSMO_DB_PASSWORD:?Set a hexadecimal database password}
+      MARIADB_ROOT_HOST: localhost
       MARIADB_ROOT_PASSWORD: ${VBSMO_DB_PASSWORD:?Set a hexadecimal database password}
     volumes:
       - ${VBSMO_DATA_DIR:?Set VBSMO_DATA_DIR to the mounted data disk}/mariadb:/var/lib/mysql

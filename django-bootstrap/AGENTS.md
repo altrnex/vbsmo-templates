@@ -14,7 +14,7 @@
 ## Stack
 
 - This project was created with Django's official `startproject` and `startapp` scaffolds. It runs on Django
-  6.1.3 and Python 3.14 without a database, authentication, sessions, or the admin site in the prototype.
+  6.1.4 and Python 3.14 without a database, authentication, sessions, or the admin site in the prototype.
 - Bun owns JavaScript package execution. Never run a path inside `node_modules` directly; use a repository script
   or `bun run <binary>`.
 - `django-distill` owns static-site generation. Define every customer-facing HTML page with `distill_path`; keep

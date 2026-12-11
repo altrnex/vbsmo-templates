@@ -1,6 +1,6 @@
 # Next.js static site
 
-This Bun workspace uses Next.js 16.4.5, React, TypeScript and Tailwind CSS 4.
+This Bun workspace uses Next.js 16.5.1, React, TypeScript and Tailwind CSS 4.
 The website lives in `apps/web` and uses the App Router in `src/app`.
 
 Run `bun install --frozen-lockfile`, then `bun run dev` to edit locally.

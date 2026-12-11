@@ -9,7 +9,7 @@ Laravel 13 structure:
 - Use Eloquent models and Form Requests (`make:request`) and named routes. Read configuration only through `config()`; call `env()` only inside `config/`.
 - Sign-in is Laravel Fortify (`config/fortify.php`, `app/Providers/FortifyServiceProvider.php`), already wired to the kit's pages: `/login`, `/register`, `/logout`, `/dashboard` and `/settings/*` work. Do not install another starter kit, Breeze, Jetstream, Sanctum or Socialite, and do not write your own login.
 
-Read `docs/playbooks/fortify-auth.md` for sign-in features or restricted pages, `docs/playbooks/laravel-i18n.md` for a multilingual site, and `docs/playbooks/admin-content.md` for an admin area that manages public content.
+Read `docs/playbooks/fortify-auth.md` for sign-in features or restricted pages, `docs/playbooks/laravel-i18n.md` for a multilingual site, `docs/playbooks/admin-content.md` for an admin area that manages public content, and `docs/playbooks/scheduled-refresh.md` for data from another service that must be refreshed periodically.
 
 Inertia 3 with Vue:
 - A controller returns `Inertia::render('Page', [...])` (or a route uses `Route::inertia('path', 'Page')`); pages are Vue single-file components (`<script setup lang="ts">`) in `resources/js/pages` (`Dashboard.vue` renders `Dashboard`, `settings/Profile.vue` renders `settings/Profile`). Shared props are set in `app/Http/Middleware/HandleInertiaRequests.php`; the layout of a page is chosen in `resources/js/app.ts`.
@@ -34,5 +34,5 @@ Plumbing, no reading needed for ordinary work: `bootstrap/`, `config/`, `vite.co
 
 ## Site shape and starter leftovers
 
-Build only what the request asks for, with the smallest set of files: do not add queues, jobs, a scheduler, events, notifications, mail, policies, API resources, repositories or service layers, and do not add features nobody requested. A site is a multi-page application: its sections are separate routes and pages (the pages follow from the request).
+Build only what the request asks for, with the smallest set of files: do not add queues, jobs, a scheduler, events, notifications, mail, policies, API resources, repositories or service layers, and do not add features nobody requested. For periodic refreshes, use the scheduled-refresh playbook. A site is a multi-page application: its sections are separate routes and pages (the pages follow from the request).
 The kit's pages are the starting point: `Welcome.vue` is the public page, `Dashboard.vue` is the signed-in page with the sidebar, and settings holds the profile, password and appearance. The kit's placeholder texts, the "Laravel" name and the demo links in the sidebar and in `Welcome.vue` are placeholders: replace them and choose the visual design from the request. A site with no stored data needs no table, controller logic or migration. Do not look for or copy files of other starters (`packages/db`, drizzle, `src/routes`, TanStack, Next.js, React): they do not exist here.

@@ -10,7 +10,7 @@ Laravel 13 structure:
 - Code must run on PHP 8.3: do not use PHP 8.4 or 8.5 features (property hooks, asymmetric visibility, `new` without parentheses in a chain, `array_find`/`array_any`/`array_all`, `mb_trim`, the pipe operator `|>`, `#[\NoDiscard]`, `clone` with properties).
 - Sign-in is Laravel Fortify (`config/fortify.php`, `app/Providers/FortifyServiceProvider.php`), already wired to the kit's pages: `/login`, `/register`, `/logout`, `/dashboard` and `/settings/*` work. Do not install another starter kit, Breeze, Jetstream, Sanctum or Socialite, and do not write your own login.
 
-Read `docs/playbooks/fortify-auth.md` for sign-in features or restricted pages, `docs/playbooks/laravel-i18n.md` for a multilingual site, and `docs/playbooks/admin-content.md` for an admin area that manages public content.
+Read `docs/playbooks/fortify-auth.md` for sign-in features or restricted pages, `docs/playbooks/laravel-i18n.md` for a multilingual site, `docs/playbooks/admin-content.md` for an admin area that manages public content, and `docs/playbooks/scheduled-refresh.md` for data from another service that must be refreshed periodically.
 
 Blade and Livewire:
 
@@ -38,5 +38,5 @@ Plumbing, no reading needed for ordinary work: `bootstrap/`, `config/`, `vite.co
 
 ## Site shape and starter leftovers
 
-Build only what the request asks for, with the smallest set of files: do not add queues, jobs, a scheduler, events, notifications, mail, policies, API resources, repositories or service layers, and do not add features nobody requested. A site is a multi-page application: its sections are separate routes and pages (the pages follow from the request).
+Build only what the request asks for, with the smallest set of files: do not add queues, jobs, a scheduler, events, notifications, mail, policies, API resources, repositories or service layers, and do not add features nobody requested. For periodic refreshes, use the scheduled-refresh playbook. A site is a multi-page application: its sections are separate routes and pages (the pages follow from the request).
 The kit's pages are the starting point: `welcome.blade.php` is the public page, `dashboard.blade.php` is the signed-in page with the sidebar, and settings holds the profile, security and appearance. The kit's placeholder texts, the "Laravel" name and the demo links in the sidebar and in `welcome.blade.php` are placeholders: replace them and choose the visual design from the request. A site with no stored data needs no table, controller logic or migration. Do not look for or copy files of other starters (`packages/db`, drizzle, `src/routes`, TanStack, Next.js, React, Vue, Inertia): they do not exist here.

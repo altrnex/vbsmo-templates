@@ -23,6 +23,6 @@
     "db:check": "bun apps/web/src/server/migrate.ts --check"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8"
+    "@biomejs/biome": "2.6.10"
   }
 }

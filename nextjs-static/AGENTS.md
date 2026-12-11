@@ -6,7 +6,7 @@ The framework version is pinned below; do not infer APIs from older examples.
 
 ## Stack and boundaries
 
-- Next.js 16.4.5 App Router, React, TypeScript, Tailwind CSS 4 and Lucide React icons
+- Next.js 16.5.1 App Router, React, TypeScript, Tailwind CSS 4 and Lucide React icons
   are installed. Keep site source in `apps/web/src/app` and reusable components in
   `apps/web/src/components`. Import shared styles through the root layout.
 - This application exports static HTML. Preserve `output: "export"`, `trailingSlash`,

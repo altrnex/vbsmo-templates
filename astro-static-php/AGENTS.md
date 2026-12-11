@@ -11,7 +11,7 @@
 
 ## Stack
 
-- This project was created from Astro's official minimal starter and exact-pinned to Astro 7.4.13.
+- This project was created from Astro's official minimal starter and exact-pinned to Astro 7.5.0.
 - Bun is the package manager and development runtime. Never use `npm`, `npx`, `yarn`, or `pnpm`, and never execute a path inside `node_modules` directly; use a repository script or `bun run <binary>`.
 - Keep the site static.
 - TypeScript is strict. Prefer small Astro components, semantic HTML, and Tailwind utilities over unnecessary client-side JavaScript.

@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
-    "lucide-static": "1.70.0",
+    "lucide-static": "1.89.0",
     "tailwindcss": "4.3.5"
   }
 }

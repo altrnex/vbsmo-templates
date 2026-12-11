@@ -20,6 +20,6 @@
     "astro": "bun run --cwd apps/web astro"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8"
+    "@biomejs/biome": "2.6.10"
   }
 }

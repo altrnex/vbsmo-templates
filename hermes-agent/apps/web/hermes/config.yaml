@@ -1,0 +1,5 @@
+model:
+  provider: deepseek
+  default: deepseek-flash
+database:
+  journal_mode: delete

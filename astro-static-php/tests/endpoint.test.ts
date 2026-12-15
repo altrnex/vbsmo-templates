@@ -22,11 +22,11 @@ function cli(...args: string[]) {
   return Bun.spawnSync(['php', endpoint, ...args], { env });
 }
 
-async function serve(dsn: string) {
+async function serve(dsn: string, web = publicDir) {
   const reservation = Bun.serve({ hostname: '127.0.0.1', port: 0, fetch: () => new Response() });
   const address = reservation.url.host;
   await reservation.stop(true);
-  const server = Bun.spawn(['php', '-S', address, '-t', publicDir], {
+  const server = Bun.spawn(['php', '-S', address, '-t', web], {
     env: { ...env, FORMS_DSN: dsn },
     stderr: 'pipe',
   });
@@ -142,4 +142,45 @@ test('check validates configuration and built form actions recursively', async (
   await writeFile(page, '');
   await writeFile(path.join(publicDir, 'api.config.php'), config.replace("'text'", "'script'"));
   expect(cli('check', built).exitCode).toBe(1);
+});
+
+test('a published site reads app/forms.php beside the web root, and the publish migrates by including the endpoint', async () => {
+  const site = path.join(root, 'published');
+  const web = path.join(site, 'public_html');
+  await mkdir(path.join(site, 'app'), { recursive: true });
+  await mkdir(web);
+  await copyFile(endpoint, path.join(web, 'api.php'));
+  await writeFile(path.join(web, 'api.config.php'), config);
+  const published = path.join(root, 'published.sqlite');
+  const settings = (dsn: string) =>
+    writeFile(
+      path.join(site, 'app/forms.php'),
+      `<?php return ['dsn' => ${JSON.stringify(dsn)}, 'user' => null, 'password' => null];`,
+    );
+  const include = () =>
+    Bun.spawnSync(
+      [
+        'php',
+        '-r',
+        `define('VBSMO_FORMS_MIGRATE', true);
+try { require $argv[1]; echo 'migrated'; } catch (Throwable $e) { echo 'threw ' . $e::class; }`,
+        path.join(web, 'api.php'),
+      ],
+      { env: { ...process.env, FORMS_DSN: '' } },
+    );
+
+  await settings('sqlite:/missing-directory/forms.sqlite');
+  expect(include().stdout.toString()).toBe('threw PDOException');
+  await settings(`sqlite:${published}`);
+  const migrated = include();
+  expect(migrated.stdout.toString()).toBe('migrated');
+  expect(migrated.exitCode).toBe(0);
+
+  const url = await serve('', web);
+  await request(200, post({ name: 'Visitor' }), 'demo', url);
+  const stored = new Database(published, { readonly: true });
+  expect(stored.query('SELECT form, data FROM submissions').all()).toEqual([
+    { form: 'demo', data: '{"name":"Visitor"}' },
+  ]);
+  stored.close();
 });

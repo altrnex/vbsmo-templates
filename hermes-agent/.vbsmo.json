@@ -15,9 +15,7 @@
       "apps/web/.hermes/cron",
       "apps/web/.hermes/skills",
       "apps/web/.hermes/gateway_state.json",
-      "apps/web/.hermes/browser/Local State",
-      "apps/web/.hermes/browser/Default/Preferences",
-      "apps/web/.hermes/browser/Default/Network",
+      "apps/web/.hermes/browser/Default/Cookies",
       "apps/web/.hermes/browser/Default/Local Storage",
       "apps/web/.hermes/browser/Default/Session Storage",
       "apps/web/.hermes/browser/Default/IndexedDB"

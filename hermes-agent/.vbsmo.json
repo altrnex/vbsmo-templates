@@ -6,6 +6,7 @@
   "webRoot": "apps/web",
   "state": {
     "keptPaths": [
+      "apps/web/.hermes/profiles",
       "apps/web/.hermes/state.db",
       "apps/web/.hermes/response_store.db",
       "apps/web/.hermes/config.yaml",

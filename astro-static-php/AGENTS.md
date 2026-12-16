@@ -74,7 +74,7 @@ file, and replace the starter state below with current facts rather than a trans
 - Establish a coherent visual system and reuse its spacing, type, color, and component rules consistently.
 - Represent the image slots a finished site normally needs. When real assets are unavailable, create a small set of simple reusable local SVG placeholders drawn in the site's own palette and motif, with appropriate aspect ratios and no emoji. Give rendered images useful alternative text. A blog or news site should include feature/post image placeholders; do not omit its visual content structure or spend the turn producing detailed custom illustrations.
 - Build all requested pages and working internal navigation. Use ordinary root-relative or relative Astro URLs; preview and deployed pages are served at the application root.
-- Forms post to `/api.php?form=<name>`. Declare each form and field in `apps/web/public/api.config.php`. Never edit `api.php`, add other PHP files, or use mailto forms. Publishing to shared hosting is coming soon.
+- Forms post to `/api.php?form=<name>`. Declare each form and field in `apps/web/public/api.config.php`. Never edit `api.php`, add other PHP files, or use mailto forms. The site is published to shared hosting; submissions are stored in the hosting's database and are not e-mailed.
 - Import source styles from Astro frontmatter. Use URL references only for assets under `public/`; never link `/styles/...` to a stylesheet that exists only under `src/`.
 
 ## Stock photography

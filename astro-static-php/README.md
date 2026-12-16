@@ -34,7 +34,7 @@ Use `bun run lint:fix` to format source. The website uses TypeScript **6.0.3** f
 
 Build without cloud credentials. Building does not publish or change infrastructure.
 
-Publishing to shared hosting is coming soon.
+Publishing to shared hosting serves the built site from the web root and stores form submissions in the hosting's MySQL database.
 
 ## Deploy
 

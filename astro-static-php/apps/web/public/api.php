@@ -12,13 +12,36 @@ function respond(int $status, array $errors = []): never
     exit;
 }
 
+/** The database settings: the published site's `app/forms.php`, otherwise the environment. */
+function settings(): array
+{
+    $file = dirname(__DIR__) . '/app/forms.php';
+    if (is_file($file)) {
+        $settings = require $file;
+        if (!is_array($settings) || !is_string($settings['dsn'] ?? null)) {
+            throw new UnexpectedValueException('Expected the forms database settings');
+        }
+        return ['dsn' => $settings['dsn'], 'user' => $settings['user'] ?? null, 'password' => $settings['password'] ?? null];
+    }
+    return [
+        'dsn' => (string) getenv('FORMS_DSN'),
+        'user' => getenv('FORMS_DB_USER') ?: null,
+        'password' => getenv('FORMS_DB_PASSWORD') ?: null,
+    ];
+}
+
 function database(): PDO
 {
-    $dsn = getenv('FORMS_DSN');
-    if (!$dsn) throw new RuntimeException('FORMS_DSN is required');
-    return new PDO($dsn, getenv('FORMS_DB_USER') ?: null, getenv('FORMS_DB_PASSWORD') ?: null, [
+    $settings = settings();
+    if ($settings['dsn'] === '') throw new RuntimeException('FORMS_DSN is required');
+    return new PDO($settings['dsn'], $settings['user'], $settings['password'], [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     ]);
+}
+
+function migrate(): void
+{
+    database()->exec('CREATE TABLE IF NOT EXISTS submissions (id CHAR(32) PRIMARY KEY, form VARCHAR(255) NOT NULL, data TEXT NOT NULL, created_at VARCHAR(32) NOT NULL)');
 }
 
 function forms(): array
@@ -89,10 +112,16 @@ function validEmail(string $email): bool
     return (bool) filter_var(substr($email, 0, $at + 1) . $domain, FILTER_VALIDATE_EMAIL, FILTER_FLAG_EMAIL_UNICODE);
 }
 
+// The publish migrates by including this file: an error reaches the includer.
+if (defined('VBSMO_FORMS_MIGRATE')) {
+    migrate();
+    return;
+}
+
 try {
     if (PHP_SAPI === 'cli') {
         if (($argv[1] ?? '') === 'migrate') {
-            database()->exec('CREATE TABLE IF NOT EXISTS submissions (id CHAR(32) PRIMARY KEY, form VARCHAR(255) NOT NULL, data TEXT NOT NULL, created_at VARCHAR(32) NOT NULL)');
+            migrate();
         } elseif (($argv[1] ?? '') === 'check' && isset($argv[2]) && is_dir($argv[2])) {
             checkPages($argv[2], forms());
         } else {
@@ -108,7 +137,7 @@ try {
     $form = $_GET['form'] ?? null;
     $forms = forms();
     if (!is_string($form) || !isset($forms[$form])) respond(404);
-    if (!getenv('FORMS_DSN')) respond(503);
+    if (settings()['dsn'] === '') respond(503);
     if (isset($_SERVER['HTTP_ORIGIN'])) {
         $origin = parse_url($_SERVER['HTTP_ORIGIN']);
         $authority = ($origin['host'] ?? '') . (isset($origin['port']) ? ':' . $origin['port'] : '');

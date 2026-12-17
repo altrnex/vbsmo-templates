@@ -1,0 +1,54 @@
+id: authorisation
+version: 1.0.0
+card: blocks
+category: accounts
+names:
+  en: Authorisation
+  ru: Авторизация
+descriptions:
+  en: Sign in, verify email, reset passwords and manage roles.
+  ru: Вход, подтверждение почты, сброс пароля и роли пользователей.
+requires:
+  - email
+integrations:
+  neededForLive:
+    - email
+  optional: []
+variables: []
+updates:
+  from: []
+implementations:
+  laravel:
+    php: '>=8.3'
+    extensions: []
+    preflight: laravel/preflight.yaml
+    install: laravel/install.yaml
+    checks: laravel/checks.yaml
+    guidance: laravel/guidance.md
+    reference: laravel/reference/
+    paths:
+      - apps/web/config/fortify.php
+      - apps/web/config/permission.php
+      - apps/web/app/Models/User.php
+      - apps/web/app/Providers/FortifyServiceProvider.php
+      - apps/web/database/migrations/*_create_permission_tables.php
+      - apps/web/database/migrations/*_seed_authorisation_roles.php
+      - apps/web/tests/Feature/AuthorisationTest.php
+      - apps/web/resources/js/pages/auth/VerifyEmail.vue
+  laravel-blade:
+    php: '>=8.3'
+    extensions: []
+    preflight: laravel-blade/preflight.yaml
+    install: laravel-blade/install.yaml
+    checks: laravel-blade/checks.yaml
+    guidance: laravel-blade/guidance.md
+    reference: laravel-blade/reference/
+    paths:
+      - apps/web/config/fortify.php
+      - apps/web/config/permission.php
+      - apps/web/app/Models/User.php
+      - apps/web/app/Providers/FortifyServiceProvider.php
+      - apps/web/database/migrations/*_create_permission_tables.php
+      - apps/web/database/migrations/*_seed_authorisation_roles.php
+      - apps/web/tests/Feature/AuthorisationTest.php
+      - apps/web/resources/views/pages/auth/verify-email.blade.php

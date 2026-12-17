@@ -1,0 +1,70 @@
+id: email
+version: 1.0.0
+card: integration:email
+category: integrations
+names:
+  en: Email
+  ru: Почта
+descriptions:
+  en: Send application mail over SMTP.
+  ru: Отправка писем приложения по SMTP.
+requires: []
+integrations:
+  neededForLive: []
+  optional: []
+variables:
+  - name: MAIL_HOST
+    kind: variable
+    required: true
+  - name: MAIL_PORT
+    kind: variable
+    required: true
+  - name: MAIL_USERNAME
+    kind: variable
+    required: true
+  - name: MAIL_PASSWORD
+    kind: secret
+    required: true
+  - name: MAIL_ENCRYPTION
+    kind: variable
+    required: true
+    default: tls
+  - name: MAIL_FROM_ADDRESS
+    kind: variable
+    required: true
+  - name: MAIL_FROM_NAME
+    kind: variable
+    required: true
+updates:
+  from: []
+implementations:
+  laravel:
+    php: '>=8.3'
+    extensions: []
+    preflight: laravel/preflight.yaml
+    install: laravel/install.yaml
+    checks: laravel/checks.yaml
+    guidance: laravel/guidance.md
+    reference: laravel/reference/
+    paths:
+      - apps/web/config/mail.php
+      - apps/web/config/queue.php
+      - apps/web/resources/views/mail/application.blade.php
+      - apps/web/app/Mail/ApplicationMail.php
+      - apps/web/app/Console/Commands/MailTest.php
+      - apps/web/tests/Feature/EmailDeliveryTest.php
+  laravel-blade:
+    php: '>=8.3'
+    extensions: []
+    preflight: laravel-blade/preflight.yaml
+    install: laravel-blade/install.yaml
+    checks: laravel-blade/checks.yaml
+    guidance: laravel-blade/guidance.md
+    reference: laravel-blade/reference/
+    paths:
+      - apps/web/config/mail.php
+      - apps/web/config/queue.php
+      - apps/web/resources/views/mail/application.blade.php
+      - apps/web/app/Mail/ApplicationMail.php
+      - apps/web/app/Console/Commands/MailTest.php
+      - apps/web/tests/Feature/EmailDeliveryTest.php

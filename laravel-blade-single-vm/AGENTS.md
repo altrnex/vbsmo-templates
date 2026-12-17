@@ -10,7 +10,7 @@ Laravel 13 structure:
 - Code must run on PHP 8.3: do not use PHP 8.4 or 8.5 features (property hooks, asymmetric visibility, `new` without parentheses in a chain, `array_find`/`array_any`/`array_all`, `mb_trim`, the pipe operator `|>`, `#[\NoDiscard]`, `clone` with properties).
 - Sign-in is Laravel Fortify (`config/fortify.php`, `app/Providers/FortifyServiceProvider.php`), already wired to the kit's pages: `/login`, `/register`, `/logout`, `/dashboard` and `/settings/*` work. Do not install another starter kit, Breeze, Jetstream, Sanctum or Socialite, and do not write your own login.
 
-Read `docs/playbooks/fortify-auth.md` for sign-in features or restricted pages, `docs/playbooks/laravel-i18n.md` for a multilingual site, `docs/playbooks/admin-content.md` for an admin area that manages public content, and `docs/playbooks/scheduled-refresh.md` for data from another service that must be refreshed periodically.
+Use the Authorisation and Admin blocks for sign-in, restricted pages and an admin area. Read `docs/playbooks/laravel-i18n.md` for a multilingual site and `docs/playbooks/scheduled-refresh.md` for data from another service that must be refreshed periodically.
 
 Blade and Livewire:
 

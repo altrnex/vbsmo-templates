@@ -1,0 +1,14 @@
+steps:
+  - type: composer-require
+    package: filament/filament
+    version: 5.12.6
+  - type: artisan
+    args:
+      - filament:install
+      - --panels
+      - -n
+  - type: gitignore-remove
+    lines:
+      - /public/js/filament
+      - /public/css/filament
+      - /public/fonts/filament

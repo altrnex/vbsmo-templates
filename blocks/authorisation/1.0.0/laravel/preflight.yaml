@@ -1,0 +1,16 @@
+rules:
+  - type: marker
+    glob: apps/web/config/fortify.php
+    pattern: ^(?!(?=[\s\S]*Features::emailVerification\(\))(?=[\s\S]*Features::resetPasswords\(\)))
+    outcome: replace
+    message: Enable both email verification and password reset before adopting Fortify.
+  - type: marker
+    glob: apps/web/app/Models/User.php
+    pattern: (?=[\s\S]*\bMustVerifyEmail\b)(?=[\s\S]*\bHasRoles\b)
+    outcome: adopt
+    message: Confirm verification, password reset and seeded roles with the Authorisation checks before adoption.
+  - type: marker
+    glob: apps/web/app/Providers/FortifyServiceProvider.php
+    pattern: Fortify::loginView
+    outcome: replace
+    message: Extend existing Fortify flows and migrate role flags.

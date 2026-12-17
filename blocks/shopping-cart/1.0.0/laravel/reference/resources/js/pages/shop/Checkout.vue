@@ -32,7 +32,7 @@ const form = useForm({
                 >Address <textarea v-model="form.address" required></textarea>
             </label>
             <label>Comment <textarea v-model="form.comment"></textarea></label>
-            <button :disabled="form.processing">Send order request</button>
+            <button type="submit" :disabled="form.processing">Send order request</button>
         </form>
     </main>
 </template>

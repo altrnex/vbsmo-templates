@@ -20,7 +20,7 @@ defineProps<{
         <article v-for="line in lines" :key="line.id">
             <p>{{ line.name }} × {{ line.quantity }} — {{ line.amount }}</p>
             <p v-if="!line.available">Unavailable</p>
-            <button @click="router.delete('/cart/' + line.id)">
+            <button type="button" @click="router.delete('/cart/' + line.id)">
                 Remove {{ line.name }}
             </button>
         </article>

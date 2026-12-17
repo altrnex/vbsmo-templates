@@ -32,7 +32,7 @@ const form = useForm({ quantity: 1 });
                     required
             /></label>
             <p v-if="form.errors.quantity">{{ form.errors.quantity }}</p>
-            <button :disabled="form.processing">Add to cart</button>
+            <button type="submit" :disabled="form.processing">Add to cart</button>
         </form>
     </main>
 </template>

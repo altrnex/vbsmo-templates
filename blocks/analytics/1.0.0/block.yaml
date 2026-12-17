@@ -29,6 +29,8 @@ implementations:
       - apps/web/routes/analytics.php
       - apps/web/config/analytics.php
       - apps/web/resources/views/analytics/
+      - apps/web/resources/views/components/analytics-head.blade.php
+      - apps/web/resources/views/app.blade.php
       - apps/web/tests/Feature/AnalyticsTest.php
   laravel-blade:
     php: '>=8.3'

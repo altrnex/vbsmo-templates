@@ -22,5 +22,7 @@ class AnalyticsTest extends TestCase
             'analytics.yandex_verification' => 'ya-example', 'analytics.google_verification' => 'google-example']);
         $this->withoutVite()->get('/')->assertOk()->assertSee('mc.yandex.ru')->assertSee('G-EXAMPLE')
             ->assertSee('ya-example')->assertSee('google-example')->assertSee('analytics cookies');
+        config(['analytics.notice' => false]);
+        $this->get('/')->assertOk()->assertDontSee('analytics cookies')->assertSee('ya-example');
     }
 }

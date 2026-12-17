@@ -8,8 +8,8 @@ Route::get('/sitemap.xml', function () {
             && $route->uri() !== 'sitemap.xml'
             && ! str_contains($route->uri(), '{')
             && ! $route->getDomain()
-            && ! array_diff($route->gatherMiddleware(), ['web'])
-            && $route->getName() !== null)
+            && in_array('web', $route->gatherMiddleware())
+            && ! array_diff($route->gatherMiddleware(), ['web']))
         ->map(fn ($route) => url($route->uri()))
         ->unique();
 

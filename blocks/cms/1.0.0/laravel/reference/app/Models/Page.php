@@ -16,6 +16,7 @@ class Page extends Model
 
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('status', 'published')->where('published_at', '<=', now());
+        return $query->where('status', 'published')
+            ->where(fn (Builder $dates) => $dates->whereNull('published_at')->orWhere('published_at', '<=', now()));
     }
 }

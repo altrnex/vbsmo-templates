@@ -50,7 +50,7 @@ class ProductResource extends Resource
         return $table->columns([
             TextColumn::make('name'),
             TextColumn::make('category.name'),
-            TextColumn::make('price')->formatStateUsing(fn (int $state, Product $record) => ShopMoney::format($state, $record->currency)),
+            TextColumn::make('price')->formatStateUsing(fn (int $state) => ShopMoney::format($state, config('shop.currency'))),
             TextColumn::make('stock'),
         ])->recordActions([
             EditAction::make(),

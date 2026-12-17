@@ -22,6 +22,8 @@ class CmsTest extends TestCase
             $this->get($prefix.'headline')->assertNotFound();
             $record->update(['status' => 'published', 'published_at' => now()->addDay()]);
             $this->get($prefix.'headline')->assertNotFound();
+            $record->update(['published_at' => null]);
+            $this->get($prefix.'headline')->assertOk()->assertSee('Visible headline');
             $record->update(['published_at' => now()->subMinute()]);
             $this->get($prefix.'headline')->assertOk()->assertSee('Visible headline');
         }

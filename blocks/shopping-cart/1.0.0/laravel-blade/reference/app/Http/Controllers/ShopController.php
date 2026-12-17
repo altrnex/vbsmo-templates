@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
+use Throwable;
 
 class ShopController extends Controller
 {
@@ -23,14 +23,14 @@ class ShopController extends Controller
             'slug' => $product->slug,
             'name' => $product->name,
             'description' => $product->description,
-            'price' => ShopMoney::format($product->price, $product->currency),
+            'price' => ShopMoney::format($product->price, config('shop.currency')),
             'image' => $product->image ? Storage::disk('public')->url($product->image) : null,
         ];
     }
 
     public function catalogue()
     {
-        $products = Product::where('active', true)->where('currency', config('shop.currency'))
+        $products = Product::where('active', true)
             ->orderBy('name')->get()->map(fn ($product) => $this->display($product));
 
         return view('shop.catalogue', compact('products'));
@@ -38,7 +38,7 @@ class ShopController extends Controller
 
     public function product(string $slug)
     {
-        $product = Product::where('active', true)->where('currency', config('shop.currency'))
+        $product = Product::where('active', true)
             ->where('slug', $slug)->firstOrFail();
 
         return view('shop.product', ['product' => $this->display($product)]);
@@ -46,7 +46,7 @@ class ShopController extends Controller
 
     public function add(Request $request, Product $product)
     {
-        abort_unless($product->active && $product->currency === config('shop.currency'), 404);
+        abort_unless($product->active, 404);
         $data = $request->validate(['quantity' => ['required', 'integer', 'between:1,999']]);
         $key = 'cart.'.$product->id;
         $quantity = $request->session()->get($key, 0) + (int) $data['quantity'];
@@ -79,7 +79,7 @@ class ShopController extends Controller
                 'name' => $product?->name ?? 'Removed product',
                 'quantity' => $quantity,
                 'available' => $product?->available($quantity) ?? false,
-                'amount' => $product ? ShopMoney::format($product->price * $quantity, $product->currency) : null,
+                'amount' => $product ? ShopMoney::format($product->price * $quantity, config('shop.currency')) : null,
             ];
         }
 
@@ -149,10 +149,10 @@ class ShopController extends Controller
         if (! $order->wasRecentlyCreated) {
             return redirect($url);
         }
-        foreach ([$order->email, $recipient] as $email) {
+        foreach ([$recipient, $order->email] as $email) {
             try {
                 Mail::to($email)->send(new ApplicationMail('Order request #'.$order->id, 'Order request details: '.$url));
-            } catch (TransportExceptionInterface $exception) {
+            } catch (Throwable $exception) {
                 report($exception);
             }
         }

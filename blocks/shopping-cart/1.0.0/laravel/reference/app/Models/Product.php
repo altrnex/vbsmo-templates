@@ -7,14 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Product extends Model
 {
-    protected $fillable = ['category_id', 'name', 'slug', 'description', 'price', 'currency', 'image', 'active', 'stock'];
-
-    protected static function booted(): void
-    {
-        static::creating(function (Product $product) {
-            $product->currency ??= config('shop.currency');
-        });
-    }
+    protected $fillable = ['category_id', 'name', 'slug', 'description', 'price', 'image', 'active', 'stock'];
 
     protected function casts(): array
     {
@@ -23,8 +16,7 @@ class Product extends Model
 
     public function available(int $quantity): bool
     {
-        return $this->active && $this->currency === config('shop.currency')
-            && ($this->stock === null || $quantity <= $this->stock);
+        return $this->active && ($this->stock === null || $quantity <= $this->stock);
     }
 
     public function category(): BelongsTo

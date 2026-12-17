@@ -21,7 +21,6 @@ return new class extends Migration
             $table->string('slug')->unique();
             $table->text('description')->nullable();
             $table->unsignedInteger('price');
-            $table->char('currency', 3);
             $table->string('image')->nullable();
             $table->boolean('active')->default(true);
             $table->unsignedInteger('stock')->nullable();

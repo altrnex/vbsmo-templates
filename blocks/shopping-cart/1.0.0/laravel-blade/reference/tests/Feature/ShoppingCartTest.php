@@ -19,7 +19,7 @@ class ShoppingCartTest extends TestCase
 
     public function test_guest_order_request_notifies_customer_and_shop_and_appears_in_admin(): void
     {
-        config(['shop.order_email' => 'shop@example.test', 'mail.default' => 'log']);
+        config(['shop.order_email' => 'shop@example.test']);
         Mail::fake();
         $item = Product::create(['name' => 'Tea', 'slug' => 'tea', 'price' => 12550, 'stock' => 3]);
         $this->get('/shop')->assertOk()->assertSee('Tea');

@@ -1,0 +1,48 @@
+id: analytics
+version: 1.0.0
+card: analytics
+category: integrations
+names:
+  en: Analytics
+  ru: Аналитика
+descriptions:
+  en: Measure visits and verify site ownership.
+  ru: Статистика посещений и подтверждение прав на сайт.
+requires: []
+integrations:
+  neededForLive: []
+  optional: [yandex-analytics, google-analytics]
+variables: []
+updates:
+  from: []
+implementations:
+  laravel:
+    php: '>=8.3'
+    extensions: []
+    preflight: laravel/preflight.yaml
+    install: laravel/install.yaml
+    checks: laravel/checks.yaml
+    guidance: laravel/guidance.md
+    reference: laravel/reference/
+    paths:
+      - apps/web/routes/web.php
+      - apps/web/routes/analytics.php
+      - apps/web/config/analytics.php
+      - apps/web/resources/views/analytics/
+      - apps/web/resources/views/components/analytics-head.blade.php
+      - apps/web/resources/views/app.blade.php
+      - apps/web/tests/Feature/AnalyticsTest.php
+  laravel-blade:
+    php: '>=8.3'
+    extensions: []
+    preflight: laravel-blade/preflight.yaml
+    install: laravel-blade/install.yaml
+    checks: laravel-blade/checks.yaml
+    guidance: laravel-blade/guidance.md
+    reference: laravel-blade/reference/
+    paths:
+      - apps/web/routes/web.php
+      - apps/web/routes/analytics.php
+      - apps/web/config/analytics.php
+      - apps/web/resources/views/analytics/
+      - apps/web/tests/Feature/AnalyticsTest.php

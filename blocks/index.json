@@ -23,6 +23,12 @@
       "versions": [
         "1.0.0"
       ]
+    },
+    {
+      "id": "analytics",
+      "versions": [
+        "1.0.0"
+      ]
     }
   ]
 }

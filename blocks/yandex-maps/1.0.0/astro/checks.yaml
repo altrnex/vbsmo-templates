@@ -1,0 +1,4 @@
+checks:
+  - type: http-probe
+    path: /
+    status: 200

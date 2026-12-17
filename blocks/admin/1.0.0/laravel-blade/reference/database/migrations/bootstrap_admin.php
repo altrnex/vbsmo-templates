@@ -15,22 +15,38 @@ return new class extends Migration
             throw new RuntimeException('Set ADMIN_EMAIL before running the Admin migration.');
         }
 
-        DB::transaction(function () use ($email) {
-            $user = User::whereEmail($email)->lockForUpdate()->first();
-            if ($user && $user->hasVerifiedEmail() && $user->hasRole('admin')) {
-                return;
-            }
-            if ($user && ! $user->hasVerifiedEmail()) {
-                throw new RuntimeException('Verify the existing ADMIN_EMAIL account before granting access.');
-            }
-            if (! $user) {
-                $user = new User(['name' => 'Administrator', 'email' => $email, 'password' => Str::random(64)]);
-                $user->markEmailAsVerified();
-            }
+        $user = User::firstOrNew(['email' => $email]);
+        if ($user->exists && ($user->hasVerifiedEmail() || $user->hasRole('admin'))) {
             $user->assignRole('admin');
-            if (Password::sendResetLink(['email' => $email]) !== Password::RESET_LINK_SENT) {
+            return;
+        }
+
+        if (! $user->exists) {
+            $user->name = 'Administrator';
+        }
+        $user->password = Str::random(64);
+        $user->setRememberToken(Str::random(60));
+        $user->forceFill([
+            'two_factor_secret' => null,
+            'two_factor_recovery_codes' => null,
+            'two_factor_confirmed_at' => null,
+        ])->save();
+        if (config('session.driver') === 'database') {
+            DB::connection(config('session.connection'))->table(config('session.table'))
+                ->where('user_id', $user->getKey())->delete();
+        }
+
+        try {
+            $status = Password::sendResetLink(['email' => $email]);
+            if (! in_array($status, [Password::RESET_LINK_SENT, Password::RESET_THROTTLED], true)) {
                 throw new RuntimeException('Unable to send the administrator password reset email.');
             }
-        });
+        } catch (Throwable $error) {
+            Password::deleteToken($user);
+            throw $error;
+        }
+
+        $user->markEmailAsVerified();
+        $user->assignRole('admin');
     }
 };

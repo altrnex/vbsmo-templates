@@ -48,7 +48,6 @@ implementations:
     reference: laravel/reference/
     paths:
       - apps/web/config/mail.php
-      - apps/web/config/queue.php
       - apps/web/resources/views/mail/application.blade.php
       - apps/web/app/Mail/ApplicationMail.php
       - apps/web/app/Console/Commands/MailTest.php
@@ -63,7 +62,6 @@ implementations:
     reference: laravel-blade/reference/
     paths:
       - apps/web/config/mail.php
-      - apps/web/config/queue.php
       - apps/web/resources/views/mail/application.blade.php
       - apps/web/app/Mail/ApplicationMail.php
       - apps/web/app/Console/Commands/MailTest.php

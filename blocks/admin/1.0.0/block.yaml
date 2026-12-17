@@ -37,9 +37,7 @@ implementations:
     reference: laravel/reference/
     paths:
       - apps/web/config/admin.php
-      - apps/web/app/Models/User.php
       - apps/web/app/Providers/Filament/AdminPanelProvider.php
-      - apps/web/bootstrap/providers.php
       - apps/web/database/migrations/*_bootstrap_admin.php
       - apps/web/tests/Feature/AdminPanelTest.php
       - apps/web/public/css/filament/**
@@ -61,9 +59,7 @@ implementations:
     reference: laravel-blade/reference/
     paths:
       - apps/web/config/admin.php
-      - apps/web/app/Models/User.php
       - apps/web/app/Providers/Filament/AdminPanelProvider.php
-      - apps/web/bootstrap/providers.php
       - apps/web/database/migrations/*_bootstrap_admin.php
       - apps/web/tests/Feature/AdminPanelTest.php
       - apps/web/public/css/filament/**

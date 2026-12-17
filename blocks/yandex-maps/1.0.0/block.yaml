@@ -1,0 +1,69 @@
+id: yandex-maps
+version: 1.0.0
+card: blocks
+category: maps
+names:
+  en: Yandex Maps
+  ru: Яндекс Карты
+descriptions:
+  en: Show where you are with a Yandex map on the site.
+  ru: Показывает на сайте, где вы находитесь, на карте Яндекса.
+requires: []
+integrations:
+  neededForLive: []
+  optional: []
+variables:
+  - name: PUBLIC_YANDEX_MAPS_API_KEY
+    kind: variable
+    required: false
+updates:
+  from: []
+implementations:
+  astro:
+    preflight: astro/preflight.yaml
+    install: astro/install.yaml
+    checks: astro/checks.yaml
+    guidance: astro/guidance.md
+    reference: astro/reference/
+    paths: []
+  nextjs:
+    preflight: nextjs/preflight.yaml
+    install: nextjs/install.yaml
+    checks: nextjs/checks.yaml
+    guidance: nextjs/guidance.md
+    reference: nextjs/reference/
+    paths: []
+  tanstack-start:
+    preflight: tanstack-start/preflight.yaml
+    install: tanstack-start/install.yaml
+    checks: tanstack-start/checks.yaml
+    guidance: tanstack-start/guidance.md
+    reference: tanstack-start/reference/
+    paths: []
+  html:
+    preflight: html/preflight.yaml
+    install: html/install.yaml
+    checks: html/checks.yaml
+    guidance: html/guidance.md
+    reference: html/reference/
+    paths: []
+  laravel:
+    php: '>=8.3'
+    extensions: []
+    preflight: laravel/preflight.yaml
+    install: laravel/install.yaml
+    checks: laravel/checks.yaml
+    guidance: laravel/guidance.md
+    reference: laravel/reference/
+    paths:
+      - apps/web/tests/Feature/YandexMapsTest.php
+  laravel-blade:
+    php: '>=8.3'
+    extensions: []
+    preflight: laravel-blade/preflight.yaml
+    install: laravel-blade/install.yaml
+    checks: laravel-blade/checks.yaml
+    guidance: laravel-blade/guidance.md
+    reference: laravel-blade/reference/
+    paths:
+      - apps/web/tests/Feature/YandexMapsTest.php

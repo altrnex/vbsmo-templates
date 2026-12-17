@@ -1,0 +1,13 @@
+checks:
+  - type: artisan
+    args:
+      - migrate
+      - --force
+  - type: test
+    filter: ShoppingCart
+  - type: http-probe
+    path: /shop
+    status: 200
+  - type: http-probe
+    path: /cart
+    status: 200

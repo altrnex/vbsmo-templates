@@ -1,0 +1,11 @@
+rules:
+  - type: marker
+    glob: apps/web/routes/**/*.php
+    pattern: 'sitemap\.xml'
+    outcome: adopt
+    message: Keep the existing sitemap route.
+  - type: marker
+    glob: apps/web/public/sitemap.xml
+    pattern: '<'
+    outcome: adopt
+    message: Keep the existing public sitemap.

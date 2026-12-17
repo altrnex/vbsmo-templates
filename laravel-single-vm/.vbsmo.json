@@ -6,7 +6,7 @@
   "projectType": "single-vm",
   "capabilities": {
     "vm": {
-      "runtime": "php8.3",
+      "runtime": "php8.4",
       "database": "mariadb11",
       "environment": []
     }

@@ -1,8 +1,8 @@
 # Laravel Blade shared hosting starter
 
-Laravel 13 (PHP 8.3) on the official [Laravel Livewire starter kit](https://github.com/laravel/livewire-starter-kit) (commit `64b7a012eead`): Blade, Livewire 4, Flux (free components), Tailwind 4 and Fortify, built with Vite+. MariaDB 11.8 is the application database. The application is in `apps/web`; the kit's pages (welcome, register, login, dashboard, settings) are the starting point.
+Laravel 13 (PHP 8.4) on the official [Laravel Livewire starter kit](https://github.com/laravel/livewire-starter-kit) (commit `64b7a012eead`): Blade, Livewire 4, Flux (free components), Tailwind 4 and Fortify, built with Vite+. MariaDB 11.8 is the application database. The application is in `apps/web`; the kit's pages (welcome, register, login, dashboard, settings) are the starting point.
 
-Install PHP 8.3 (with `pdo_mysql`, `intl`, `bcmath`, `zip`), Composer 2.11, Node 24, Bun 1.4.5 and MariaDB 11.8. In `apps/web`, copy `.env.example` to `.env`, set `DB_URL`, then run `composer install`, `php artisan key:generate`, `php artisan migrate`, `bun install --frozen-lockfile` (from the repository root) and `bun run build --watch`, and serve it with `php artisan serve`. Open http://127.0.0.1:8000. The build reads Flux's stylesheet from `vendor`, so it needs the PHP dependencies installed first.
+Install PHP 8.4 (with `pdo_mysql`, `intl`, `bcmath`, `zip`), Composer 2.11, Node 24, Bun 1.4.5 and MariaDB 11.8. In `apps/web`, copy `.env.example` to `.env`, set `DB_URL`, then run `composer install`, `php artisan key:generate`, `php artisan migrate`, `bun install --frozen-lockfile` (from the repository root) and `bun run build --watch`, and serve it with `php artisan serve`. Open http://127.0.0.1:8000. The build reads Flux's stylesheet from `vendor`, so it needs the PHP dependencies installed first.
 
 `bun run lint`, `bun run build` and `bun run test` run Pint and Larastan (level 7), the production build, and PHPUnit. Build before the tests: they render pages through the build's manifest. The tests need PHP's `pdo_sqlite`.
 
@@ -12,7 +12,7 @@ On a VM, write the application's environment values to `.env.production` beside 
 
 Everything not listed here is the kit's own file. Each change is the smallest edit that its reason needs.
 
-- **PHP 8.3.** `composer.json` keeps the kit's `"php": "^8.3"` and sets `config.platform.php` to `8.3.0`, so the lock resolves for PHP 8.3; the images use FrankenPHP's PHP 8.3 build.
+- **PHP 8.4.** `composer.json` requires `"php": "^8.4"` and sets `config.platform.php` to `8.4.1`, so the lock resolves for PHP 8.4; the images use FrankenPHP's PHP 8.4 build.
 - **Pinned versions.** Every dependency in `apps/web/package.json` and `apps/web/composer.json` is the exact version the committed `bun.lock` and `composer.lock` resolve, instead of the kit's `^` ranges, so that a build is repeatable and works offline from the builder's cache. `laravel/chisel` is removed after it ran: its `install:features` command only chooses the kit's features once.
 - **Plain file names.** The kit's `create-project` hook (`rename_livewire_files.php`) is not run, so its Livewire single-file components keep plain names without the `⚡` prefix; new components are made with `--emoji=false` to match.
 - **MariaDB.** `.env.example` and `config/database.php` default to `mariadb`; the connection reads the preview platform's description file or `DB_URL`. The platform supplies the preview database. Never start a database server in preview. Keep migrations small and additive. MariaDB schema changes can persist after a migration fails. Use MariaDB-compatible SQL. Tests use the kit's in-memory SQLite.

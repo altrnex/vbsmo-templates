@@ -66,4 +66,25 @@ class ShoppingCartTest extends TestCase
         $this->assertDatabaseCount('orders', 0);
         Mail::assertNothingSent();
     }
+
+    public function test_cancel_restocks_once(): void
+    {
+        config(['shop.order_email' => 'shop@example.test']);
+        Mail::fake();
+        $item = Product::create(['name' => 'Tea', 'slug' => 'tea', 'price' => 100, 'stock' => 3]);
+        $this->post('/cart/'.$item->id, ['quantity' => 2])->assertRedirect('/cart');
+        $this->post('/checkout', [
+            'name' => 'Anna', 'email' => 'anna@example.test', 'phone' => '123456', 'address' => '10 Market Street',
+        ]);
+        $order = Order::sole();
+        $this->assertSame(1, $item->fresh()->stock);
+        $this->actingAs(User::whereEmail(config('admin.email'))->firstOrFail());
+        foreach ([1, 2] as $attempt) {
+            Livewire::test(ManageOrders::class)
+                ->callAction(TestAction::make('edit')->table($order), data: ['status' => 'cancelled'])
+                ->assertHasNoFormErrors();
+            $this->assertSame('cancelled', $order->fresh()->status);
+            $this->assertSame(3, $item->fresh()->stock, "Stock after cancellation attempt {$attempt}");
+        }
+    }
 }

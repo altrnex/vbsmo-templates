@@ -15,8 +15,6 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 use UnitEnum;
 
 class OrderResource extends Resource
@@ -58,17 +56,7 @@ class OrderResource extends Resource
             TextColumn::make('status'),
             TextColumn::make('total')->formatStateUsing(fn (int $state, Order $record) => ShopMoney::format($state, $record->currency)),
         ])->recordActions([
-            EditAction::make()->using(function (Order $record, array $data): Order {
-                return DB::transaction(function () use ($record, $data) {
-                    $order = Order::lockForUpdate()->findOrFail($record->getKey());
-                    if (! array_key_exists($data['status'], $order->statusOptions())) {
-                        throw ValidationException::withMessages(['status' => 'This status transition is unavailable.']);
-                    }
-                    $order->update(['status' => $data['status']]);
-
-                    return $order;
-                });
-            }),
+            EditAction::make()->using(fn (Order $record, array $data) => $record->changeStatus($data['status'])),
         ]);
     }
 

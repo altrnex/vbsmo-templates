@@ -1,0 +1,9 @@
+checks:
+  - type: http-probe
+    path: /login
+    status: 200
+  - type: http-probe
+    path: /forgot-password
+    status: 200
+  - type: test
+    filter: Authorisation

@@ -1,0 +1,67 @@
+id: admin
+version: 1.0.0
+card: blocks
+category: accounts
+names:
+  en: Admin
+  ru: Администрирование
+descriptions:
+  en: A branded Filament panel for administrators.
+  ru: Панель Filament для администраторов в цветах бренда.
+requires:
+  - authorisation
+integrations:
+  neededForLive:
+    - email
+  optional: []
+variables:
+  - name: ADMIN_EMAIL
+    kind: variable
+    required: true
+updates:
+  from: []
+implementations:
+  laravel:
+    php: '>=8.3'
+    extensions:
+      - intl
+      - zip
+      - fileinfo
+      - mbstring
+      - dom
+      - gd
+    preflight: laravel/preflight.yaml
+    install: laravel/install.yaml
+    checks: laravel/checks.yaml
+    guidance: laravel/guidance.md
+    reference: laravel/reference/
+    paths:
+      - apps/web/config/admin.php
+      - apps/web/app/Providers/Filament/AdminPanelProvider.php
+      - apps/web/database/migrations/*_bootstrap_admin.php
+      - apps/web/tests/Feature/AdminPanelTest.php
+      - apps/web/public/css/filament/**
+      - apps/web/public/js/filament/**
+      - apps/web/public/fonts/filament/**
+  laravel-blade:
+    php: '>=8.3'
+    extensions:
+      - intl
+      - zip
+      - fileinfo
+      - mbstring
+      - dom
+      - gd
+    preflight: laravel-blade/preflight.yaml
+    install: laravel-blade/install.yaml
+    checks: laravel-blade/checks.yaml
+    guidance: laravel-blade/guidance.md
+    reference: laravel-blade/reference/
+    paths:
+      - apps/web/config/admin.php
+      - apps/web/app/Providers/Filament/AdminPanelProvider.php
+      - apps/web/database/migrations/*_bootstrap_admin.php
+      - apps/web/tests/Feature/AdminPanelTest.php
+      - apps/web/public/css/filament/**
+      - apps/web/public/js/filament/**
+      - apps/web/public/fonts/filament/**

@@ -9,7 +9,7 @@ Laravel 13 structure:
 - Use Eloquent models and Form Requests (`make:request`) and named routes. Read configuration only through `config()`; call `env()` only inside `config/`.
 - Sign-in is Laravel Fortify (`config/fortify.php`, `app/Providers/FortifyServiceProvider.php`), already wired to the kit's pages: `/login`, `/register`, `/logout`, `/dashboard` and `/settings/*` work. Do not install another starter kit, Breeze, Jetstream, Sanctum or Socialite, and do not write your own login.
 
-Read `docs/playbooks/fortify-auth.md` for sign-in features or restricted pages, `docs/playbooks/laravel-i18n.md` for a multilingual site, `docs/playbooks/admin-content.md` for an admin area that manages public content, and `docs/playbooks/scheduled-refresh.md` for data from another service that must be refreshed periodically.
+Use the Authorisation and Admin blocks for sign-in, restricted pages and an admin area. Read `docs/playbooks/laravel-i18n.md` for a multilingual site and `docs/playbooks/scheduled-refresh.md` for data from another service that must be refreshed periodically.
 
 Inertia 3 with Vue:
 - A controller returns `Inertia::render('Page', [...])` (or a route uses `Route::inertia('path', 'Page')`); pages are Vue single-file components (`<script setup lang="ts">`) in `resources/js/pages` (`Dashboard.vue` renders `Dashboard`, `settings/Profile.vue` renders `settings/Profile`). Shared props are set in `app/Http/Middleware/HandleInertiaRequests.php`; the layout of a page is chosen in `resources/js/app.ts`.

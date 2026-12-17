@@ -1,0 +1,6 @@
+checks:
+  - type: http-probe
+    path: /admin/login
+    status: 200
+  - type: test
+    filter: AdminPanel

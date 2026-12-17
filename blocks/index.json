@@ -1,0 +1,22 @@
+{
+  "blocks": [
+    {
+      "id": "email",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    {
+      "id": "authorisation",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    {
+      "id": "admin",
+      "versions": [
+        "1.0.0"
+      ]
+    }
+  ]
+}

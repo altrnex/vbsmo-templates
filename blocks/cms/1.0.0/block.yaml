@@ -1,0 +1,63 @@
+id: cms
+version: 1.0.0
+card: blocks
+category: content
+names:
+  en: CMS
+  ru: Управление контентом
+descriptions:
+  en: Publish pages and news from the admin panel.
+  ru: Публикация страниц и новостей из панели управления.
+requires:
+  - admin
+integrations:
+  neededForLive: []
+  optional: []
+variables: []
+updates:
+  from: []
+implementations:
+  laravel:
+    php: '>=8.3'
+    extensions: []
+    preflight: laravel/preflight.yaml
+    install: laravel/install.yaml
+    checks: laravel/checks.yaml
+    guidance: laravel/guidance.md
+    reference: laravel/reference/
+    paths:
+      - apps/web/app/Filament/Resources/PageResource.php
+      - apps/web/app/Filament/Resources/PageResource/Pages/ManagePages.php
+      - apps/web/app/Filament/Resources/PostResource.php
+      - apps/web/app/Filament/Resources/PostResource/Pages/ManagePosts.php
+      - apps/web/app/Models/Page.php
+      - apps/web/app/Models/Post.php
+      - apps/web/app/Models/User.php
+      - apps/web/database/migrations/*_create_cms_tables.php
+      - apps/web/resources/js/pages/cms/Article.vue
+      - apps/web/resources/js/pages/cms/News.vue
+      - apps/web/routes/cms.php
+      - apps/web/routes/web.php
+      - apps/web/tests/Feature/CmsTest.php
+  laravel-blade:
+    php: '>=8.3'
+    extensions: []
+    preflight: laravel-blade/preflight.yaml
+    install: laravel-blade/install.yaml
+    checks: laravel-blade/checks.yaml
+    guidance: laravel-blade/guidance.md
+    reference: laravel-blade/reference/
+    paths:
+      - apps/web/app/Filament/Resources/PageResource.php
+      - apps/web/app/Filament/Resources/PageResource/Pages/ManagePages.php
+      - apps/web/app/Filament/Resources/PostResource.php
+      - apps/web/app/Filament/Resources/PostResource/Pages/ManagePosts.php
+      - apps/web/app/Models/Page.php
+      - apps/web/app/Models/Post.php
+      - apps/web/app/Models/User.php
+      - apps/web/database/migrations/*_create_cms_tables.php
+      - apps/web/resources/views/cms/article.blade.php
+      - apps/web/resources/views/cms/news.blade.php
+      - apps/web/routes/cms.php
+      - apps/web/routes/web.php
+      - apps/web/tests/Feature/CmsTest.php

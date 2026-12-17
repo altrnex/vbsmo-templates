@@ -1,0 +1,7 @@
+steps:
+  - type: composer-require
+    package: spatie/laravel-permission
+    version: 8.6.5
+  - type: vendor-publish
+    provider: Spatie\Permission\PermissionServiceProvider
+  - type: migrate

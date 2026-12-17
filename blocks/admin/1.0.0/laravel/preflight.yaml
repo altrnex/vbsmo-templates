@@ -1,0 +1,15 @@
+rules:
+  - type: marker
+    glob: apps/web/routes/web.php
+    pattern: can:manage-content
+    outcome: replace
+    message: Retire the legacy content admin routes and move their actions to the panel.
+  - type: marker
+    glob: apps/web/resources/js/pages/admin/**/*.vue
+    pattern: 'admin[./](setup|news)|manage-content|setup_token'
+    outcome: replace
+    message: Move the legacy content actions to Filament and retire their setup and management pages.
+  - type: route
+    path: /admin
+    outcome: stop
+    message: An existing admin route needs review before installing Filament.

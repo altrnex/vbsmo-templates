@@ -1,0 +1,92 @@
+id: shopping-cart
+version: 1.0.0
+card: blocks
+category: commerce
+names:
+  en: Shopping cart
+  ru: Корзина
+descriptions:
+  en: Manage a product catalogue and receive order requests.
+  ru: Управление каталогом товаров и приём заявок на заказ.
+requires:
+  - admin
+  - email
+integrations:
+  neededForLive:
+    - email
+  optional:
+    - yandex-analytics
+    - google-analytics
+variables:
+  - name: SHOP_CURRENCY
+    kind: variable
+    required: true
+    default: RUB
+  - name: SHOP_ORDER_EMAIL
+    kind: variable
+    required: true
+updates:
+  from: []
+implementations:
+  laravel:
+    php: '>=8.3'
+    extensions: [intl]
+    preflight: laravel/preflight.yaml
+    install: laravel/install.yaml
+    checks: laravel/checks.yaml
+    guidance: laravel/guidance.md
+    reference: laravel/reference/
+    paths:
+      - apps/web/app/Filament/Resources/CategoryResource.php
+      - apps/web/app/Filament/Resources/CategoryResource/Pages/ManageCategories.php
+      - apps/web/app/Filament/Resources/OrderResource.php
+      - apps/web/app/Filament/Resources/OrderResource/Pages/ManageOrders.php
+      - apps/web/app/Filament/Resources/ProductResource.php
+      - apps/web/app/Filament/Resources/ProductResource/Pages/ManageProducts.php
+      - apps/web/app/Http/Controllers/ShopController.php
+      - apps/web/app/Models/Category.php
+      - apps/web/app/Models/Order.php
+      - apps/web/app/Models/OrderLine.php
+      - apps/web/app/Models/Product.php
+      - apps/web/app/Support/ShopMoney.php
+      - apps/web/config/shop.php
+      - apps/web/database/migrations/*_create_shop_tables.php
+      - apps/web/resources/js/pages/shop/Cart.vue
+      - apps/web/resources/js/pages/shop/Catalogue.vue
+      - apps/web/resources/js/pages/shop/Checkout.vue
+      - apps/web/resources/js/pages/shop/Product.vue
+      - apps/web/resources/js/pages/shop/Receipt.vue
+      - apps/web/routes/shop.php
+      - apps/web/routes/web.php
+      - apps/web/tests/Feature/ShoppingCartTest.php
+  laravel-blade:
+    php: '>=8.3'
+    extensions: [intl]
+    preflight: laravel-blade/preflight.yaml
+    install: laravel-blade/install.yaml
+    checks: laravel-blade/checks.yaml
+    guidance: laravel-blade/guidance.md
+    reference: laravel-blade/reference/
+    paths:
+      - apps/web/app/Filament/Resources/CategoryResource.php
+      - apps/web/app/Filament/Resources/CategoryResource/Pages/ManageCategories.php
+      - apps/web/app/Filament/Resources/OrderResource.php
+      - apps/web/app/Filament/Resources/OrderResource/Pages/ManageOrders.php
+      - apps/web/app/Filament/Resources/ProductResource.php
+      - apps/web/app/Filament/Resources/ProductResource/Pages/ManageProducts.php
+      - apps/web/app/Http/Controllers/ShopController.php
+      - apps/web/app/Models/Category.php
+      - apps/web/app/Models/Order.php
+      - apps/web/app/Models/OrderLine.php
+      - apps/web/app/Models/Product.php
+      - apps/web/app/Support/ShopMoney.php
+      - apps/web/config/shop.php
+      - apps/web/database/migrations/*_create_shop_tables.php
+      - apps/web/resources/views/shop/cart.blade.php
+      - apps/web/resources/views/shop/catalogue.blade.php
+      - apps/web/resources/views/shop/checkout.blade.php
+      - apps/web/resources/views/shop/product.blade.php
+      - apps/web/resources/views/shop/receipt.blade.php
+      - apps/web/routes/shop.php
+      - apps/web/routes/web.php
+      - apps/web/tests/Feature/ShoppingCartTest.php

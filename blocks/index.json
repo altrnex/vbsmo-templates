@@ -29,6 +29,18 @@
       "versions": [
         "1.0.0"
       ]
+    },
+    {
+      "id": "cms",
+      "versions": [
+        "1.0.0"
+      ]
+    },
+    {
+      "id": "shopping-cart",
+      "versions": [
+        "1.0.0"
+      ]
     }
   ]
 }

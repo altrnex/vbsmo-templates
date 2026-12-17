@@ -1,0 +1,10 @@
+checks:
+  - type: artisan
+    args:
+      - migrate
+      - --force
+  - type: test
+    filter: Cms
+  - type: http-probe
+    path: /news
+    status: 200

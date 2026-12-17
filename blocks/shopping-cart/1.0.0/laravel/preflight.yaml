@@ -1,0 +1,41 @@
+rules:
+  - type: route
+    path: /shop
+    outcome: stop
+    message: Review the existing /shop route and preserve its behaviour before integrating Shopping cart.
+  - type: route
+    path: /shop/{slug}
+    outcome: stop
+    message: Review the existing /shop/{slug} route and preserve its behaviour before integrating Shopping cart.
+  - type: route
+    path: /cart
+    outcome: stop
+    message: Review the existing /cart route and preserve its behaviour before integrating Shopping cart.
+  - type: route
+    path: /checkout
+    outcome: stop
+    message: Review the existing /checkout route and preserve its behaviour before integrating Shopping cart.
+  - type: route
+    path: /order/{token}
+    outcome: stop
+    message: Review the existing /order/{token} route and preserve its behaviour before integrating Shopping cart.
+  - type: marker
+    glob: apps/web/database/migrations/*.php
+    pattern: Schema::create\(\s*['"]categories['"]
+    outcome: stop
+    message: Map the existing categories data before adding the Shopping cart tables.
+  - type: marker
+    glob: apps/web/database/migrations/*.php
+    pattern: Schema::create\(\s*['"]products['"]
+    outcome: stop
+    message: Map the existing products data before adding the Shopping cart tables.
+  - type: marker
+    glob: apps/web/database/migrations/*.php
+    pattern: Schema::create\(\s*['"]orders['"]
+    outcome: stop
+    message: Map the existing orders data before adding the Shopping cart tables.
+  - type: marker
+    glob: apps/web/database/migrations/*.php
+    pattern: Schema::create\(\s*['"]order_lines['"]
+    outcome: stop
+    message: Map the existing order_lines data before adding the Shopping cart tables.

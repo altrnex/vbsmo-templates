@@ -1,0 +1,19 @@
+rules:
+  - type: route
+    path: /news
+    outcome: stop
+    message: Review the existing /news route and preserve its behaviour before integrating CMS.
+  - type: route
+    path: /news/{slug}
+    outcome: stop
+    message: Review the existing /news/{slug} route and preserve its behaviour before integrating CMS.
+  - type: marker
+    glob: apps/web/database/migrations/*.php
+    pattern: Schema::create\(\s*['"]pages['"]
+    outcome: stop
+    message: Map the existing pages data before adding the CMS tables.
+  - type: marker
+    glob: apps/web/database/migrations/*.php
+    pattern: Schema::create\(\s*['"]posts['"]
+    outcome: stop
+    message: Map the existing posts data before adding the CMS tables.

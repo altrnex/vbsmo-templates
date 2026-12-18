@@ -1,0 +1,26 @@
+{
+  "schema": "vbsmo-application/v1",
+  "layout": "vibeissimo-bun-workspace-v1",
+  "framework": "hermes",
+  "projectType": "static",
+  "webRoot": "apps/web",
+  "state": {
+    "keptPaths": [
+      "apps/web/.hermes/profiles",
+      "apps/web/.hermes/state.db",
+      "apps/web/.hermes/response_store.db",
+      "apps/web/.hermes/config.yaml",
+      "apps/web/.hermes/SOUL.md",
+      "apps/web/.hermes/memories",
+      "apps/web/.hermes/sessions",
+      "apps/web/.hermes/cron",
+      "apps/web/.hermes/skills",
+      "apps/web/.hermes/gateway_state.json",
+      "apps/web/.hermes/browser-cookies.json",
+      "apps/web/.hermes/browser/Default/Cookies",
+      "apps/web/.hermes/browser/Default/Local Storage",
+      "apps/web/.hermes/browser/Default/Session Storage",
+      "apps/web/.hermes/browser/Default/IndexedDB"
+    ]
+  }
+}

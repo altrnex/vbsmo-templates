@@ -1,2 +1,6 @@
 .hermes/
 node_modules/
+# The agents' home is kept, except hidden entries: caches and settings that tools make there.
+/apps/web/home/**/.*
+!/apps/web/home/**/out
+!/apps/web/home/**/dist

@@ -1,7 +1,7 @@
 steps:
   - type: composer-require
     package: filament/filament
-    version: 5.12.6
+    version: 5.12.7
   - type: artisan
     args:
       - filament:install

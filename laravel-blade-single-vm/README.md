@@ -2,7 +2,7 @@
 
 Laravel 13 (PHP 8.4) on the official [Laravel Livewire starter kit](https://github.com/laravel/livewire-starter-kit) (commit `64b7a012eead`): Blade, Livewire 4, Flux (free components), Tailwind 4 and Fortify, built with Vite+. MariaDB 11.8 is the application database. The application is in `apps/web`; the kit's pages (welcome, register, login, dashboard, settings) are the starting point.
 
-Install PHP 8.4 (with `pdo_mysql`, `intl`, `bcmath`, `zip`), Composer 2.11, Node 24, Bun 1.4.5 and MariaDB 11.8. In `apps/web`, copy `.env.example` to `.env`, set `DB_URL`, then run `composer install`, `php artisan key:generate`, `php artisan migrate`, `bun install --frozen-lockfile` (from the repository root) and `bun run build --watch`, and serve it with `php artisan serve`. Open http://127.0.0.1:8000. The build reads Flux's stylesheet from `vendor`, so it needs the PHP dependencies installed first.
+Install PHP 8.4 (with `pdo_mysql`, `intl`, `bcmath`, `zip`), Composer 2.11, Node 24, Bun 1.5.0 and MariaDB 11.8. In `apps/web`, copy `.env.example` to `.env`, set `DB_URL`, then run `composer install`, `php artisan key:generate`, `php artisan migrate`, `bun install --frozen-lockfile` (from the repository root) and `bun run build --watch`, and serve it with `php artisan serve`. Open http://127.0.0.1:8000. The build reads Flux's stylesheet from `vendor`, so it needs the PHP dependencies installed first.
 
 `bun run lint`, `bun run build` and `bun run test` run Pint and Larastan (level 7), the production build, and PHPUnit. Build before the tests: they render pages through the build's manifest. The tests need PHP's `pdo_sqlite`.
 

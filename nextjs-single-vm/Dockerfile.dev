@@ -1,4 +1,4 @@
-FROM oven/bun:1.4.5
+FROM oven/bun:1.5.0
 COPY --from=node:24-slim /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
 COPY . .

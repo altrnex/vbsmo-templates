@@ -4,7 +4,7 @@ This is an ordinary Bun workspace with static website source in `apps/web`. Loca
 
 ## Start and change it
 
-Install Bun **1.4.5**, Node.js **24.20.0** and PHP **8.3** with PDO SQLite and mbstring, then run from the repository root:
+Install Bun **1.5.0**, Node.js **24.20.0** and PHP **8.3** with PDO SQLite and mbstring, then run from the repository root:
 
 ```sh
 bun install --frozen-lockfile

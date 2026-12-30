@@ -1,11 +1,11 @@
-FROM oven/bun:1.4.5 AS build
+FROM oven/bun:1.5.0 AS build
 WORKDIR /app
 COPY . .
 RUN --mount=type=secret,id=app_env,target=/run/secrets/app_env \
   mkdir -p apps/web/public && bun install --frozen-lockfile && set -a && . /run/secrets/app_env && set +a && bun run build
 RUN bun build --target bun apps/web/src/server/start.ts --outfile apps/web/src/server/start.mjs
 
-FROM oven/bun:1.4.5-distroless
+FROM oven/bun:1.5.0-distroless
 WORKDIR /app
 COPY --from=build /app/apps/web/.next/standalone ./
 COPY --from=build /app/apps/web/.next/static apps/web/.next/static

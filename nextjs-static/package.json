@@ -2,7 +2,7 @@
   "name": "vbsmo-nextjs-static",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "workspaces": [
     "apps/*",
     "functions/*",
@@ -19,6 +19,6 @@
     "lint:repo:fix": "bun run biome check --write --unsafe ."
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10"
+    "@biomejs/biome": "2.6.12"
   }
 }

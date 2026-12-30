@@ -2,7 +2,7 @@
   "name": "vbsmo-app",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "build": "bun tools/site.js build",
     "lint": "biome check . && bun tools/site.js check",
@@ -10,8 +10,8 @@
     "test": "bun test tools"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "html-validate": "11.28.0",
+    "@biomejs/biome": "2.6.12",
+    "html-validate": "11.30.0",
     "parse5": "8.1.1"
   }
 }

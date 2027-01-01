@@ -1,8 +1,8 @@
-FROM dunglas/frankenphp:1.12-php8.4-trixie
+FROM dunglas/frankenphp:1.14-php8.4-trixie
 RUN install-php-extensions pdo_mysql intl bcmath zip
-COPY --from=node:24.20.0-slim /usr/local/bin/node /usr/local/bin/node
-COPY --from=oven/bun:1.4.5 /usr/local/bin/bun /usr/local/bin/bun
-COPY --from=composer:2.11.2 /usr/bin/composer /usr/bin/composer
+COPY --from=node:24.24.0-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=oven/bun:1.5.0 /usr/local/bin/bun /usr/local/bin/bun
+COPY --from=composer:2.11.4 /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY . .
 RUN bun install --frozen-lockfile && cd apps/web \

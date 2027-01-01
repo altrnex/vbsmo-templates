@@ -2,7 +2,7 @@
   "name": "vbsmo-laravel-single-vm",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "workspaces": ["apps/*"],
   "scripts": {
     "build": "bun run --workspaces --if-present build",
@@ -15,6 +15,6 @@
     "db:migrate": "cd apps/web && php artisan migrate --force"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10"
+    "@biomejs/biome": "2.6.12"
   }
 }
